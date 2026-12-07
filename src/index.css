@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-blush: #f2dcd0;
+    --paper-ivory: #f7ece4;
+    --olive-cover: #696c48;
+    --antique-gold: #b89b6a;
+    --espresso-ink: #2a241f;
+    --muted-ink: #5d5148;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #e9dfd3;
+    color: var(--espresso-ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-calligraphy {
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+}
+
+.font-serif-luxury {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle vintage cotton paper grain */
+.vintage-paper-grain {
+  background-image: radial-gradient(rgba(82, 62, 46, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* 3D door perspective */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Smooth concealed scroll inside card content area when needed on small phones */
+.card-scroll-area {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.card-scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes gentlePulseHeart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-heart-gentle {
+  animation: gentlePulseHeart 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-heart-gentle {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

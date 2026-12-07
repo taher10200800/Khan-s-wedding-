@@ -1,0 +1,6 @@
+{
+  "name": "KHAN'S INVITATION",
+  "description": "Cinematic interactive digital wedding invitation experience for Khan's Invitation with tactile opening reveal, scratch-to-reveal, live countdown, and programme timeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidEventList(events) {
+      return events is list
+        && events.size() <= 5
+        && (events.size() < 1 || (events[0] is string && events[0].size() > 0 && events[0].size() <= 60))
+        && (events.size() < 2 || (events[1] is string && events[1].size() > 0 && events[1].size() <= 60))
+        && (events.size() < 3 || (events[2] is string && events[2].size() > 0 && events[2].size() <= 60))
+        && (events.size() < 4 || (events[3] is string && events[3].size() > 0 && events[3].size() <= 60))
+        && (events.size() < 5 || (events[4] is string && events[4].size() > 0 && events[4].size() <= 60));
+    }
+
+    function isValidRsvp(data) {
+      return data.keys().hasAll(['guestName', 'attending', 'guestCount', 'attendingEvents', 'message', 'createdAt'])
+        && data.keys().hasOnly(['guestName', 'attending', 'guestCount', 'attendingEvents', 'message', 'createdAt'])
+        && data.guestName is string
+        && data.guestName.size() >= 1
+        && data.guestName.size() <= 120
+        && data.attending in ['yes', 'no']
+        && data.guestCount is int
+        && (
+          (data.attending == 'yes' && data.guestCount >= 1 && data.guestCount <= 10) ||
+          (data.attending == 'no' && data.guestCount == 0)
+        )
+        && isValidEventList(data.attendingEvents)
+        && data.message is string
+        && data.message.size() <= 500
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // Write-only RSVP submissions from public invitation guests (no sign-in required, PII never readable from client)
+    match /rsvps/{rsvpId} {
+      allow get, list, update, delete: if false;
+      allow create: if isValidId(rsvpId) && isValidRsvp(incoming());
+    }
+  }
+}

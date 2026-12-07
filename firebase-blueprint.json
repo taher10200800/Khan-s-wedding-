@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Rsvp": {
+      "title": "Wedding RSVP",
+      "description": "Guest RSVP submission for Khan's Invitation.",
+      "type": "object",
+      "properties": {
+        "guestName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Full name of the invited guest or family."
+        },
+        "attending": {
+          "type": "string",
+          "enum": ["yes", "no"],
+          "description": "Whether the guest will attend the wedding celebration."
+        },
+        "guestCount": {
+          "type": "integer",
+          "description": "Number of guests attending (0 if not attending, 1 to 10 if attending)."
+        },
+        "attendingEvents": {
+          "type": "array",
+          "description": "List of celebration events the guest plans to attend (max 5 events)."
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional blessing or note for the couple and families."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded upon submission."
+        }
+      },
+      "required": [
+        "guestName",
+        "attending",
+        "guestCount",
+        "attendingEvents",
+        "message",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/rsvps/{rsvpId}": {
+      "schema": {
+        "$ref": "#/entities/Rsvp"
+      },
+      "description": "Write-only guest RSVP submissions; private from client reads to protect guest privacy."
+    }
+  }
+}
